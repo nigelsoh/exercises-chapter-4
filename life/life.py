@@ -91,19 +91,26 @@ class Game:
 
 
 class Pattern:
+    """Represents an object."""
+
     def __init__(self, pattern):
+        """Initialise an object according to numpy grid provided as input."""
         self.grid = pattern
 
     def flip_vertical(self):
+        """Flip pattern upside down."""
         return Pattern(self.grid[::-1, :])
 
     def flip_horizontal(self):
+        """Flip pattern so it is reversed left-right."""
         return Pattern(self.grid[:, ::-1])
 
     def flip_diag(self):
+        """Flip pattern to transpose of its original."""
         return Pattern(self.grid.T)
 
     def rotate(self, n):
+        """Rotate pattern anti-clockwise through n right angles."""
         if n % 4 == 1:
             return self.flip_diag().flip_vertical()
         elif n % 4 == 2:
