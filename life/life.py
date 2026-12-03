@@ -89,6 +89,16 @@ class Game:
         pyplot.matshow(self.board, fignum=0, cmap='binary')
         pyplot.show()
 
+    def insert(self, pattern, pair):
+        """Insert a pattern centred at the specified location."""
+        row, col = pair
+        height, width = pattern.grid.shape
+
+        r = row - height // 2
+        c = col - width // 2
+
+        self[r:r + height, c:c + width] = pattern.grid
+
 
 class Pattern:
     """Represents an object."""
