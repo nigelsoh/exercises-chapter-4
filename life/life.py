@@ -88,3 +88,27 @@ class Game:
         pyplot.clf()
         pyplot.matshow(self.board, fignum=0, cmap='binary')
         pyplot.show()
+
+
+class Pattern:
+    def __init__(self, pattern):
+        self.grid = pattern
+
+    def flip_vertical(self):
+        return Pattern(self.grid[::-1, :])
+
+    def flip_horizontal(self):
+        return Pattern(self.grid[:, ::-1])
+
+    def flip_diag(self):
+        return Pattern(self.grid.T)
+
+    def rotate(self, n):
+        if n % 4 == 1:
+            return self.flip_diag().flip_vertical()
+        elif n % 4 == 2:
+            return self.flip_vertical().flip_horizontal()
+        elif n % 4 == 3:
+            return self.flip_diag().flip_horizontal()
+        else:
+            return Pattern(self.grid.copy())
